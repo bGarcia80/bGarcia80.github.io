@@ -18,16 +18,12 @@ const languageFilter = document.getElementById("language-filter");
 const sortFilter = document.getElementById("sort-filter");
 const emptyState = document.getElementById("empty-state");
 const tabButtons = document.querySelectorAll(".repo-tab");
-const projectsSection = document.getElementById("projetos");
 const sectionEyebrow = document.getElementById("section-eyebrow");
 const sectionTitle = document.getElementById("section-title");
 const sectionSubtitle = document.getElementById("section-subtitle");
-const sectionActionLink = document.getElementById("section-action-link");
-const codeView = document.getElementById("code-view");
-const socialView = document.getElementById("social-view");
 
 let repositories = [];
-let activeTab = "all"; // "all" | "pages" | "social"
+let activeTab = "all"; // "all" | "pages"
 
 const languageColors = {
   JavaScript: "#f1e05a",
@@ -130,25 +126,6 @@ function setActiveTab(tab) {
     button.setAttribute("aria-selected", String(isSelected));
   });
 
-  const isGamer = tab === "social";
-  document.body.classList.toggle("is-gamer-mode", isGamer);
-  projectsSection.classList.toggle("is-gamer-tab", isGamer);
-
-  codeView.hidden = isGamer;
-  socialView.hidden = !isGamer;
-
-  if (isGamer) {
-    sectionEyebrow.textContent = "GAMING • LIVES & REDES";
-    sectionTitle.innerHTML = 'Redes &amp; Guitar Hero<span class="heading-period">.</span>';
-    sectionSubtitle.textContent = "Acompanhe minhas transmissões ao vivo na Twitch, YouTube e Kick, além das minhas redes sociais.";
-    sectionActionLink.textContent = "Abrir central de lives ↗";
-    sectionActionLink.href = "https://bruno1kkbio.my.canva.site/";
-    return;
-  }
-
-  sectionActionLink.textContent = "Ver tudo no GitHub ↗";
-  sectionActionLink.href = "https://github.com/bGarcia80?tab=repositories";
-
   if (tab === "pages") {
     sectionEyebrow.textContent = "APLICAÇÕES WEB & SITES";
     sectionTitle.innerHTML = 'GitHub Pages &amp; HTML<span class="heading-period">.</span>';
@@ -165,8 +142,6 @@ function setActiveTab(tab) {
 }
 
 function renderRepositories() {
-  if (activeTab === "social") return;
-
   const search = searchInput.value.trim().toLowerCase();
   const selectedLanguage = languageFilter.value;
   const sortBy = sortFilter.value;
@@ -256,7 +231,7 @@ repoGrid.addEventListener("click", event => {
   }
 });
 
-// Alterna entre as abas
+// Alterna entre as abas "Repositórios" e "GitHub Pages & HTML"
 tabButtons.forEach(button => {
   button.addEventListener("click", () => {
     setActiveTab(button.dataset.tab);
@@ -317,7 +292,7 @@ languageFilter.addEventListener("change", renderRepositories);
 sortFilter.addEventListener("change", renderRepositories);
 
 document.addEventListener("keydown", event => {
-  if (event.key === "/" && activeTab !== "social" && document.activeElement !== searchInput) {
+  if (event.key === "/" && document.activeElement !== searchInput) {
     event.preventDefault();
     searchInput.focus();
   }
