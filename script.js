@@ -3,8 +3,8 @@ const API_BASE = "https://api.github.com";
 
 // Repositórios completamente ocultos do portfólio (não aparecem em nenhuma aba)
 const HIDDEN_REPOS = [
-  `${GITHUB_USERNAME.toLowerCase()}.github.io`
-  `${GITHUB_USERNAME}`
+  `${GITHUB_USERNAME.toLowerCase()}.github.io`,
+  GITHUB_USERNAME.toLowerCase()
 ];
 
 // Repositórios que aparecem na aba geral, mas são ignorados no filtro/redirecionamento de GitHub Pages
