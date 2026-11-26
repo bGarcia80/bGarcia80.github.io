@@ -622,52 +622,6 @@ h1 {
   color: #7ee8cb;
 }
 
-/* Aviso sobre o repositório binario_tech */
-.repo-notice {
-  display: flex;
-  align-items: flex-start;
-  gap: 11px;
-  padding: 13px 16px;
-  margin-bottom: 18px;
-  border: 1px solid rgba(139, 124, 255, 0.26);
-  border-left: 3px solid var(--accent);
-  border-radius: 10px;
-  background: rgba(139, 124, 255, 0.06);
-  color: #b7c0cf;
-  font-size: 12px;
-  line-height: 1.6;
-  transition: border-color 0.25s ease, background 0.25s ease;
-}
-
-.repo-notice:hover {
-  border-color: rgba(139, 124, 255, 0.42);
-  background: rgba(139, 124, 255, 0.09);
-}
-
-.repo-notice p {
-  margin: 0;
-}
-
-.repo-notice strong {
-  color: var(--text);
-  font-weight: 600;
-}
-
-.repo-notice code {
-  padding: 1px 6px;
-  border-radius: 5px;
-  background: rgba(255, 255, 255, 0.07);
-  color: #c5beff;
-  font: 500 11px ui-monospace, SFMono-Regular, Consolas, monospace;
-}
-
-.notice-icon {
-  color: #a89dff;
-  font-size: 15px;
-  line-height: 1.4;
-  flex-shrink: 0;
-}
-
 /* ==========================================================================
    7. Barra de Busca e Filtros
    ========================================================================== */
