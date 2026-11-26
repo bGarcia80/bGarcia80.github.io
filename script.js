@@ -4,7 +4,7 @@ const API_BASE = "https://api.github.com";
 // Repositórios completamente ocultos do portfólio (não aparecem em nenhuma aba)
 const HIDDEN_REPOS = [
   `${GITHUB_USERNAME.toLowerCase()}.github.io`,
-  GITHUB_USERNAME.toLowerCase()
+  "bgarcia80"
 ];
 
 // Repositórios que aparecem na aba geral, mas são ignorados no filtro/redirecionamento de GitHub Pages
@@ -55,7 +55,9 @@ function escapeHTML(value = "") {
 }
 
 function isHiddenRepo(repo) {
-  return HIDDEN_REPOS.includes((repo.name || "").toLowerCase());
+  const repoName = (repo.name || "").trim().toLowerCase();
+  const fullName = (repo.full_name || "").trim().toLowerCase();
+  return HIDDEN_REPOS.includes(repoName) || HIDDEN_REPOS.includes(`bgarcia80/${repoName}`) || HIDDEN_REPOS.some(hidden => fullName.endsWith(`/${hidden}`));
 }
 
 function isExcludedFromPages(repo) {
