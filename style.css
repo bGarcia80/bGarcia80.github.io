@@ -10,6 +10,15 @@
   --muted: #929cab;
   --accent: #8b7cff;
   --accent-2: #54d6b2;
+
+  /* Paleta Gamer (Aba Redes & Guitar Hero) */
+  --gamer-pink: #ff2e93;
+  --gamer-purple: #9d4edd;
+  --gamer-cyan: #00f5d4;
+  --gamer-amber: #ffbe0b;
+  --gamer-bg: #110b1d;
+  --gamer-surface: #181028;
+
   --font: 'DM Sans', sans-serif;
   --display: 'Space Grotesk', sans-serif;
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
@@ -32,6 +41,14 @@ body {
   color: var(--text);
   font-family: var(--font);
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s ease;
+}
+
+/* Destaque sutil no fundo da página quando a aba gamer está ativa */
+body.is-gamer-mode {
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(255, 46, 147, 0.09), transparent 38%),
+    radial-gradient(circle at 82% 30%, rgba(0, 245, 212, 0.08), transparent 40%);
 }
 
 a {
@@ -39,37 +56,68 @@ a {
   text-decoration: none;
 }
 
-h1, h2, h3, p {
+h1,
+h2,
+h3,
+h4,
+p {
   margin-top: 0;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 /* ==========================================================================
    2. Animações (Keyframes)
    ========================================================================== */
 @keyframes pulseDot {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: scale(1);
     box-shadow: 0 0 10px rgba(84, 214, 178, 0.7);
   }
+
   50% {
     transform: scale(1.25);
     box-shadow: 0 0 18px rgba(84, 214, 178, 1);
   }
 }
 
+@keyframes pulseLive {
+
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 46, 147, 0.7);
+  }
+
+  50% {
+    transform: scale(1.15);
+    box-shadow: 0 0 0 7px rgba(255, 46, 147, 0);
+  }
+}
+
 @keyframes gradientShift {
-  0%, 100% {
+
+  0%,
+  100% {
     background-position: 0% 50%;
   }
+
   50% {
     background-position: 100% 50%;
   }
 }
 
 @keyframes floatSlow {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-6px);
   }
@@ -79,6 +127,7 @@ h1, h2, h3, p {
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
@@ -89,9 +138,22 @@ h1, h2, h3, p {
     opacity: 0;
     transform: translateY(12px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes noteBounce {
+
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-5px) scale(1.08);
   }
 }
 
@@ -144,7 +206,7 @@ h1, h2, h3, p {
 nav {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 24px;
   color: #aab2c0;
   font-size: 13px;
   font-weight: 600;
@@ -168,6 +230,10 @@ nav a:not(.nav-github)::after {
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.25s var(--ease-smooth);
+}
+
+nav a.nav-social-link::after {
+  background: linear-gradient(90deg, var(--gamer-pink), var(--gamer-cyan));
 }
 
 nav a:not(.nav-github):hover::after {
@@ -215,6 +281,7 @@ footer a:hover,
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
+  transition: color 0.3s ease;
 }
 
 .status-dot {
@@ -241,7 +308,7 @@ h1 {
 }
 
 .hero-description {
-  max-width: 510px;
+  max-width: 520px;
   color: var(--muted);
   font-size: 15px;
   line-height: 1.85;
@@ -257,7 +324,7 @@ h1 {
 .button {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   padding: 13px 17px;
   border-radius: 8px;
   font-size: 12px;
@@ -296,6 +363,18 @@ h1 {
   border-color: rgba(84, 214, 178, 0.45);
   background: rgba(84, 214, 178, 0.08);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+.button-gamer {
+  border: 1px solid rgba(255, 46, 147, 0.45);
+  color: #ffd6eb;
+  background: linear-gradient(120deg, rgba(255, 46, 147, 0.16), rgba(157, 78, 221, 0.18));
+}
+
+.button-gamer:hover {
+  border-color: var(--gamer-pink);
+  color: #ffffff;
+  box-shadow: 0 10px 26px rgba(255, 46, 147, 0.24);
 }
 
 .hero-note {
@@ -369,16 +448,24 @@ h1 {
   padding: 0 14px;
 }
 
-.window-bar > span {
+.window-bar>span {
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: #667184;
 }
 
-.window-bar > span:first-child { background: #f17d84; }
-.window-bar > span:nth-child(2) { background: #e8c16b; }
-.window-bar > span:nth-child(3) { background: #65c99d; }
+.window-bar>span:first-child {
+  background: #f17d84;
+}
+
+.window-bar>span:nth-child(2) {
+  background: #e8c16b;
+}
+
+.window-bar>span:nth-child(3) {
+  background: #65c99d;
+}
 
 .window-bar small {
   margin-left: auto;
@@ -392,12 +479,30 @@ h1 {
   color: #d5dbea;
 }
 
-.code-content p { margin: 0; }
-.indent { padding-left: 22px; }
-.code-purple { color: #bd9cff; }
-.code-blue { color: #8fc9ff; }
-.code-green { color: #8bdbb9; }
-.code-orange { color: #f4bd79; }
+.code-content p {
+  margin: 0;
+}
+
+.indent {
+  padding-left: 22px;
+}
+
+.code-purple {
+  color: #bd9cff;
+}
+
+.code-blue {
+  color: #8fc9ff;
+}
+
+.code-green {
+  color: #8bdbb9;
+}
+
+.code-orange {
+  color: #f4bd79;
+}
+
 .code-comment {
   color: #657286;
   margin-top: 9px !important;
@@ -486,6 +591,18 @@ h1 {
   padding: 105px 0 95px;
 }
 
+.projects-section.is-gamer-tab .eyebrow {
+  color: var(--gamer-pink);
+}
+
+.projects-section.is-gamer-tab .heading-period {
+  color: var(--gamer-cyan);
+}
+
+.projects-section.is-gamer-tab .all-projects-link {
+  color: var(--gamer-cyan);
+}
+
 .section-heading {
   display: flex;
   justify-content: space-between;
@@ -501,6 +618,7 @@ h1 {
 
 .heading-period {
   color: var(--accent-2);
+  transition: color 0.3s ease;
 }
 
 .section-description {
@@ -527,7 +645,7 @@ h1 {
   flex-wrap: wrap;
   gap: 8px;
   padding: 6px;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
   border: 1px solid var(--border);
   border-radius: 11px;
   background: var(--surface);
@@ -544,7 +662,7 @@ h1 {
   color: var(--muted);
   font: 600 12px var(--font);
   cursor: pointer;
-  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s var(--ease-smooth);
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s var(--ease-smooth), box-shadow 0.25s ease;
 }
 
 .repo-tab:hover {
@@ -563,6 +681,19 @@ h1 {
   box-shadow: 0 4px 16px rgba(139, 124, 255, 0.12);
 }
 
+/* Estilo exclusivo para o botão da aba Gamer */
+.repo-tab-gamer:hover {
+  color: #ffd6eb;
+  background: rgba(255, 46, 147, 0.08);
+}
+
+.repo-tab-gamer.is-active {
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(255, 46, 147, 0.28), rgba(157, 78, 221, 0.25), rgba(0, 245, 212, 0.16));
+  border-color: rgba(255, 46, 147, 0.65);
+  box-shadow: 0 4px 20px rgba(255, 46, 147, 0.22);
+}
+
 .tab-badge {
   padding: 2px 7px;
   border-radius: 999px;
@@ -576,6 +707,17 @@ h1 {
 .repo-tab.is-active .tab-badge {
   background: rgba(84, 214, 178, 0.22);
   color: #7ee8cb;
+}
+
+.repo-tab-gamer .tab-badge {
+  background: rgba(255, 46, 147, 0.18);
+  color: #ff77b7;
+  letter-spacing: 0.5px;
+}
+
+.repo-tab-gamer.is-active .tab-badge {
+  background: var(--gamer-pink);
+  color: #ffffff;
 }
 
 /* Aviso sobre o repositório binario_tech */
@@ -733,16 +875,34 @@ kbd {
   transition: transform 0.28s var(--ease-smooth), border-color 0.28s ease, background 0.28s ease, box-shadow 0.28s var(--ease-smooth);
 }
 
-/* Entrada escalonada sutil nos primeiros cards */
-.repo-card:nth-child(1) { animation-delay: 0ms; }
-.repo-card:nth-child(2) { animation-delay: 35ms; }
-.repo-card:nth-child(3) { animation-delay: 70ms; }
-.repo-card:nth-child(4) { animation-delay: 105ms; }
-.repo-card:nth-child(5) { animation-delay: 140ms; }
-.repo-card:nth-child(6) { animation-delay: 175ms; }
-.repo-card:nth-child(n+7) { animation-delay: 200ms; }
+.repo-card:nth-child(1) {
+  animation-delay: 0ms;
+}
 
-/* Linha sutil de destaque no topo do card ao passar o mouse */
+.repo-card:nth-child(2) {
+  animation-delay: 35ms;
+}
+
+.repo-card:nth-child(3) {
+  animation-delay: 70ms;
+}
+
+.repo-card:nth-child(4) {
+  animation-delay: 105ms;
+}
+
+.repo-card:nth-child(5) {
+  animation-delay: 140ms;
+}
+
+.repo-card:nth-child(6) {
+  animation-delay: 175ms;
+}
+
+.repo-card:nth-child(n+7) {
+  animation-delay: 200ms;
+}
+
 .repo-card::before {
   content: "";
   position: absolute;
@@ -855,6 +1015,7 @@ kbd {
   margin: 0 0 14px;
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -956,7 +1117,311 @@ kbd {
 }
 
 /* ==========================================================================
-   9. Estados (Carregamento e Vazio)
+   9. Seção Gamer: Redes Sociais & Guitar Hero
+   ========================================================================== */
+.gamer-zone {
+  animation: cardAppear 0.4s var(--ease-smooth);
+}
+
+.gamer-banner {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px 28px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 46, 147, 0.35);
+  background:
+    radial-gradient(circle at 90% 20%, rgba(0, 245, 212, 0.14), transparent 45%),
+    radial-gradient(circle at 10% 80%, rgba(255, 46, 147, 0.18), transparent 50%),
+    linear-gradient(135deg, #160d26, #111524);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35), inset 0 0 30px rgba(157, 78, 221, 0.12);
+}
+
+.gamer-banner-copy {
+  max-width: 660px;
+}
+
+.gamer-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  margin-bottom: 12px;
+  border-radius: 999px;
+  background: rgba(255, 46, 147, 0.14);
+  border: 1px solid rgba(255, 46, 147, 0.45);
+  color: #ff8dc4;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.live-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gamer-pink);
+  animation: pulseLive 1.8s infinite;
+}
+
+.gamer-banner h3 {
+  font: 700 24px / 1.25 var(--display);
+  letter-spacing: -0.8px;
+  margin-bottom: 8px;
+  color: #ffffff;
+}
+
+.gamer-gradient {
+  background: linear-gradient(95deg, #ff2e93, #ffbe0b, #00f5d4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gamer-banner p {
+  margin: 0;
+  color: #c5bdd6;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+/* As 5 notas clássicas do braço da guitarra do Guitar Hero */
+.fret-notes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 999px;
+  background: rgba(11, 13, 18, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.fret-gem {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  animation: noteBounce 2.2s ease-in-out infinite;
+}
+
+.gem-green {
+  background: #22c55e;
+  box-shadow: 0 0 12px #22c55e;
+  animation-delay: 0s;
+}
+
+.gem-red {
+  background: #ef4444;
+  box-shadow: 0 0 12px #ef4444;
+  animation-delay: 0.2s;
+}
+
+.gem-yellow {
+  background: #eab308;
+  box-shadow: 0 0 12px #eab308;
+  animation-delay: 0.4s;
+}
+
+.gem-blue {
+  background: #3b82f6;
+  box-shadow: 0 0 12px #3b82f6;
+  animation-delay: 0.6s;
+}
+
+.gem-orange {
+  background: #f97316;
+  box-shadow: 0 0 12px #f97316;
+  animation-delay: 0.8s;
+}
+
+/* Grid de Cards Sociais / Lives */
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.gamer-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 245px;
+  padding: 22px;
+  border-radius: 13px;
+  border: 1px solid rgba(157, 78, 221, 0.32);
+  background: linear-gradient(155deg, #171026, #10131e);
+  transition: transform 0.28s var(--ease-smooth), border-color 0.28s ease, box-shadow 0.28s var(--ease-smooth);
+}
+
+.gamer-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gamer-pink), var(--gamer-purple), var(--gamer-cyan));
+}
+
+.gamer-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gamer-pink);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.42), 0 0 28px rgba(255, 46, 147, 0.16);
+}
+
+.gamer-card-featured {
+  border-color: rgba(0, 245, 212, 0.4);
+  background:
+    radial-gradient(circle at top right, rgba(0, 245, 212, 0.12), transparent 55%),
+    linear-gradient(155deg, #18112b, #101622);
+}
+
+.gamer-card-featured:hover {
+  border-color: var(--gamer-cyan);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.42), 0 0 30px rgba(0, 245, 212, 0.18);
+}
+
+.gamer-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.gamer-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  transition: transform 0.28s var(--ease-smooth);
+}
+
+.gamer-card:hover .gamer-icon {
+  transform: scale(1.1) rotate(-4deg);
+}
+
+.icon-stream {
+  background: rgba(0, 245, 212, 0.14);
+  border: 1px solid rgba(0, 245, 212, 0.35);
+  color: var(--gamer-cyan);
+}
+
+.icon-x {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.icon-ig {
+  background: linear-gradient(135deg, rgba(255, 46, 147, 0.2), rgba(255, 190, 11, 0.2));
+  border: 1px solid rgba(255, 46, 147, 0.4);
+  color: #ff8dc4;
+}
+
+.gamer-tag {
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  background: rgba(157, 78, 221, 0.2);
+  border: 1px solid rgba(157, 78, 221, 0.45);
+  color: #d8b4fe;
+}
+
+.tag-live {
+  background: rgba(255, 46, 147, 0.2);
+  border-color: rgba(255, 46, 147, 0.55);
+  color: #ff80bf;
+}
+
+.gamer-card h4 {
+  font: 700 18px var(--display);
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.gamer-handle {
+  font: 600 12px ui-monospace, SFMono-Regular, Consolas, monospace;
+  color: var(--gamer-cyan);
+  margin-bottom: 12px;
+}
+
+.gamer-desc {
+  color: #b4adc4;
+  font-size: 12px;
+  line-height: 1.65;
+  margin-bottom: 16px;
+}
+
+.platform-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.platform-pills span {
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.pill-twitch {
+  background: rgba(145, 70, 255, 0.22);
+  border: 1px solid rgba(145, 70, 255, 0.5);
+  color: #d2b5ff;
+}
+
+.pill-youtube {
+  background: rgba(255, 0, 51, 0.2);
+  border: 1px solid rgba(255, 0, 51, 0.45);
+  color: #ff99ad;
+}
+
+.pill-kick {
+  background: rgba(83, 252, 24, 0.16);
+  border: 1px solid rgba(83, 252, 24, 0.45);
+  color: #9eff7d;
+}
+
+.gamer-cta {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.gamer-card:hover .gamer-cta {
+  background: linear-gradient(95deg, var(--gamer-pink), var(--gamer-purple));
+  border-color: transparent;
+}
+
+.gamer-card-featured:hover .gamer-cta {
+  color: #0b0d12;
+  background: linear-gradient(95deg, var(--gamer-cyan), #6fe0c5);
+}
+
+/* ==========================================================================
+   10. Estados (Carregamento e Vazio)
    ========================================================================== */
 .status-message {
   color: #8994a4;
@@ -976,7 +1441,7 @@ kbd {
   animation: cardAppear 0.3s var(--ease-smooth);
 }
 
-.empty-state > span {
+.empty-state>span {
   font-size: 30px;
   color: #a89dff;
 }
@@ -992,7 +1457,7 @@ kbd {
 }
 
 /* ==========================================================================
-   10. Rodapé e Acessibilidade
+   11. Rodapé e Acessibilidade
    ========================================================================== */
 footer {
   min-height: 92px;
@@ -1008,7 +1473,7 @@ footer p {
   margin: 0;
 }
 
-footer > a:nth-of-type(2) {
+footer>a:nth-of-type(2) {
   margin-left: auto;
   color: #b6adff;
   transition: color 0.2s ease;
@@ -1042,8 +1507,19 @@ footer > a:nth-of-type(2) {
 }
 
 /* ==========================================================================
-   11. Responsividade e Preferências de Movimento
+   12. Responsividade e Preferências de Movimento
    ========================================================================== */
+@media (max-width: 920px) {
+  .social-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gamer-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 @media (max-width: 850px) {
   .hero {
     gap: 20px;
@@ -1068,7 +1544,8 @@ footer > a:nth-of-type(2) {
   }
 
   nav {
-    gap: 14px;
+    gap: 12px;
+    font-size: 12px;
   }
 
   nav a:first-child {
@@ -1151,7 +1628,8 @@ footer > a:nth-of-type(2) {
     min-width: 0;
   }
 
-  .repo-grid {
+  .repo-grid,
+  .social-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1166,7 +1644,7 @@ footer > a:nth-of-type(2) {
     flex-basis: 100%;
   }
 
-  footer > a:nth-of-type(2) {
+  footer>a:nth-of-type(2) {
     margin-left: auto;
   }
 }

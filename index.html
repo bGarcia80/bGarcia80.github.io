@@ -4,11 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Conheça meus projetos, repositórios públicos e sites no GitHub Pages.">
+  <meta name="description"
+    content="Conheça meus projetos, repositórios públicos, sites no GitHub Pages e lives de Guitar Hero.">
   <title>Meu GitHub | Portfólio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="icon" type="image/png" href="./icon.png">
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet">
@@ -27,6 +27,7 @@
         <a href="#sobre">Sobre</a>
         <a href="#projetos" data-nav-tab="all">Repositórios</a>
         <a href="#projetos" data-nav-tab="pages">GitHub Pages</a>
+        <a href="#projetos" class="nav-social-link" data-nav-tab="social">Redes &amp; Lives 🎸</a>
         <a class="nav-github" href="https://github.com/bGarcia80" target="_blank" rel="noopener noreferrer">GitHub
           <span>↗</span></a>
       </nav>
@@ -38,12 +39,14 @@
           <div class="eyebrow"><span class="status-dot"></span> PORTFÓLIO DE DESENVOLVIMENTO</div>
           <h1>Ideias que viram<br><span class="gradient-text">projetos.</span></h1>
           <p class="hero-description">Um espaço para reunir meus projetos, experimentos e estudos em tecnologia. Explore
-            meus repositórios ou acesse diretamente os sites publicados no GitHub Pages.</p>
+            meus repositórios, acesse os sites publicados no GitHub Pages ou acompanhe minhas lives de Guitar Hero.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#projetos" data-nav-tab="all">Explorar repositórios
               <span>↓</span></a>
             <a class="button button-secondary" href="#projetos" data-nav-tab="pages">Sites no GitHub Pages
               <span>↗</span></a>
+            <a class="button button-gamer" href="#projetos" data-nav-tab="social">Redes &amp; Guitar Hero
+              <span>🎸</span></a>
           </div>
           <div class="hero-note"><span class="note-line"></span> Desenvolvido com HTML, CSS e JavaScript</div>
         </div>
@@ -88,11 +91,11 @@
             <p class="section-description" id="section-subtitle">Uma seleção dinâmica dos meus projetos públicos no
               GitHub.</p>
           </div>
-          <a class="all-projects-link" href="https://github.com/bGarcia80?tab=repositories" target="_blank"
-            rel="noopener noreferrer">Ver tudo no GitHub ↗</a>
+          <a class="all-projects-link" id="section-action-link" href="https://github.com/bGarcia80?tab=repositories"
+            target="_blank" rel="noopener noreferrer">Ver tudo no GitHub ↗</a>
         </div>
 
-        <div class="repo-tabs" role="tablist" aria-label="Categorias de projetos">
+        <div class="repo-tabs" role="tablist" aria-label="Categorias do portfólio">
           <button type="button" class="repo-tab is-active" role="tab" aria-selected="true" data-tab="all">
             <span>Repositórios</span>
             <span class="tab-badge" id="tab-count-all">0</span>
@@ -101,33 +104,121 @@
             <span>GitHub Pages &amp; HTML</span>
             <span class="tab-badge" id="tab-count-pages">0</span>
           </button>
+          <button type="button" class="repo-tab repo-tab-gamer" role="tab" aria-selected="false" data-tab="social">
+            <span>Redes &amp; Guitar Hero</span>
+            <span class="tab-badge">LIVE</span>
+          </button>
         </div>
 
-        <div class="toolbar">
-          <label class="search-box">
-            <span class="search-icon">⌕</span>
-            <input type="search" id="search-input" placeholder="Buscar um projeto..." autocomplete="off">
-            <kbd>/</kbd>
-          </label>
-          <label class="filter-wrap">
-            <span class="sr-only">Filtrar por linguagem</span>
-            <select id="language-filter">
-              <option value="">Todas as linguagens</option>
+        <!-- Visão de Repositórios e GitHub Pages -->
+        <div id="code-view">
+          <div class="repo-notice" role="note">
+            <span class="notice-icon" aria-hidden="true">ⓘ</span>
+            <p>
+              <strong>Aviso sobre o repositório <code>binario_tech</code>:</strong> O GitHub acabou identificando
+              <code>HTML</code> como uma das linguagens desse repositório, o que fazia o filtro classificá-lo
+              automaticamente como um site no GitHub Pages. Como o <code>binario_tech</code> não possui uma página
+              publicada no GitHub Pages, o redirecionamento e a filtragem de Pages foram desativados para ele.
+            </p>
+          </div>
+
+          <div class="toolbar">
+            <label class="search-box">
+              <span class="search-icon">⌕</span>
+              <input type="search" id="search-input" placeholder="Buscar um projeto..." autocomplete="off">
+              <kbd>/</kbd>
+            </label>
+            <label class="filter-wrap">
+              <span class="sr-only">Filtrar por linguagem</span>
+              <select id="language-filter">
+                <option value="">Todas as linguagens</option>
+              </select>
+            </label>
+            <select id="sort-filter" aria-label="Ordenar repositórios">
+              <option value="updated">Mais recentes</option>
+              <option value="stars">Mais estrelas</option>
+              <option value="name">Nome (A–Z)</option>
             </select>
-          </label>
-          <select id="sort-filter" aria-label="Ordenar repositórios">
-            <option value="updated">Mais recentes</option>
-            <option value="stars">Mais estrelas</option>
-            <option value="name">Nome (A–Z)</option>
-          </select>
+          </div>
+
+          <div id="repo-status" class="status-message">Carregando repositórios...</div>
+          <div class="repo-grid" id="repo-grid"></div>
+          <div class="empty-state" id="empty-state" hidden>
+            <span>⌕</span>
+            <h3>Nenhum projeto encontrado</h3>
+            <p>Tente alterar sua pesquisa ou selecionar outra linguagem.</p>
+          </div>
         </div>
 
-        <div id="repo-status" class="status-message">Carregando repositórios...</div>
-        <div class="repo-grid" id="repo-grid"></div>
-        <div class="empty-state" id="empty-state" hidden>
-          <span>⌕</span>
-          <h3>Nenhum projeto encontrado</h3>
-          <p>Tente alterar sua pesquisa ou selecionar outra linguagem.</p>
+        <!-- Aba Gamer: Redes Sociais & Transmissões ao Vivo de Guitar Hero -->
+        <div class="gamer-zone" id="social-view" hidden>
+          <div class="gamer-banner">
+            <div class="gamer-banner-copy">
+              <div class="gamer-live-pill">
+                <span class="live-pulse"></span>
+                <span>STREAMING &amp; COMUNIDADE • @bruno_1kk</span>
+              </div>
+              <h3>Palco aberto para <span class="gamer-gradient">Guitar Hero</span> e conteúdo gamer.</h3>
+              <p>Além de código, também faço transmissões ao vivo jogando Guitar Hero, buscando FCs, solos difíceis e
+                trocando ideia com a galera no chat.</p>
+            </div>
+
+            <div class="fret-notes" aria-hidden="true">
+              <span class="fret-gem gem-green" title="Nota Verde"></span>
+              <span class="fret-gem gem-red" title="Nota Vermelha"></span>
+              <span class="fret-gem gem-yellow" title="Nota Amarela"></span>
+              <span class="fret-gem gem-blue" title="Nota Azul"></span>
+              <span class="fret-gem gem-orange" title="Nota Laranja"></span>
+            </div>
+          </div>
+
+          <div class="social-grid">
+            <!-- Hub de Lives: Twitch, YouTube e Kick -->
+            <a class="gamer-card gamer-card-featured" href="https://bruno1kkbio.my.canva.site/" target="_blank"
+              rel="noopener noreferrer">
+              <div class="gamer-card-top">
+                <span class="gamer-icon icon-stream">🎸</span>
+                <span class="gamer-tag tag-live">LIVES AO VIVO</span>
+              </div>
+              <h4>Hub de Transmissões</h4>
+              <p class="gamer-handle">Twitch • YouTube • Kick</p>
+              <p class="gamer-desc">Acesse todos os meus canais oficiais de transmissão ao vivo de Guitar Hero, clipes e
+                agenda de lives em um só lugar.</p>
+              <div class="platform-pills">
+                <span class="pill-twitch">Twitch</span>
+                <span class="pill-youtube">YouTube</span>
+                <span class="pill-kick">Kick</span>
+              </div>
+              <span class="gamer-cta">Acessar canais de live ↗</span>
+            </a>
+
+            <!-- X (Twitter) -->
+            <a class="gamer-card gamer-card-x" href="https://x.com/bruno_1kk" target="_blank" rel="noopener noreferrer">
+              <div class="gamer-card-top">
+                <span class="gamer-icon icon-x">𝕏</span>
+                <span class="gamer-tag">SOCIAL</span>
+              </div>
+              <h4>X (Twitter)</h4>
+              <p class="gamer-handle">@bruno_1kk</p>
+              <p class="gamer-desc">Avisos de quando a live vai começar, recordes no Guitar Hero, atualizações rápidas e
+                interação diária.</p>
+              <span class="gamer-cta">Seguir no X ↗</span>
+            </a>
+
+            <!-- Instagram -->
+            <a class="gamer-card gamer-card-ig" href="https://instagram.com/bruno_1.kk" target="_blank"
+              rel="noopener noreferrer">
+              <div class="gamer-card-top">
+                <span class="gamer-icon icon-ig">◈</span>
+                <span class="gamer-tag">REELS &amp; CLIPES</span>
+              </div>
+              <h4>Instagram</h4>
+              <p class="gamer-handle">@bruno_1.kk</p>
+              <p class="gamer-desc">Melhores momentos das transmissões, solos insanos, bastidores do setup e novidades
+                nos stories.</p>
+              <span class="gamer-cta">Seguir no Instagram ↗</span>
+            </a>
+          </div>
         </div>
       </section>
     </main>
